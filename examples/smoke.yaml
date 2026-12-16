@@ -7,7 +7,7 @@
 # GOMEMLIMIT is Go's soft heap limit; lower it on a smaller machine.
 #
 # The flags and user agent match the paper's evaluation. Without
-# user_agent, leapfrog identifies itself as Leapfrog/1.0, which many sites
+# user_agent, Leapfrog identifies itself as Leapfrog/1.0, which many sites
 # answer with a bot challenge.
 id: leapfrog-smoke
 time_limit: 300 # seconds; 0 or unset means no limit
@@ -16,6 +16,6 @@ scope:
   max_hops: 1 # link hops to follow from each seed; pages stay on its host
 seeds:
   - url: https://en.wikipedia.org/wiki/Web_archiving
-  - url: https://naver.com
+  - url: https://ilfattoquotidiano.it
   - url: https://iltalehti.fi
   - url: https://ekstrabladet.dk

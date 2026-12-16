@@ -11,7 +11,7 @@ It treats archiving as a resource-discovery problem:
 
 > [!WARNING]
 > **Read before running.** Leapfrog is a crawler for the live web. Running it:
-> - **Sends many requests to third-party websites.** The smoke test fetches about 7,000 URLs from 4 sites; the paper's configuration fetches hundreds of thousands from 100 sites with 5,000 concurrent workers. Sites may rate-limit or block your IP address.
+> - **Sends many requests to third-party websites.** The smoke test fetches about 10,000 URLs from 4 sites; the paper's configuration fetches hundreds of thousands from 100 sites with 5,000 concurrent workers. Sites may rate-limit or block your IP address.
 > - **Runs those sites' JavaScript outside a browser.** Scripts can't touch your files, but they choose which URLs Leapfrog fetches, so in principle a page could point it at a service on your local network. This is unlikely to matter on an ordinary machine; on one with sensitive internal services, run Leapfrog behind a firewall.
 
 ## Getting started (about 30 minutes)
@@ -57,17 +57,18 @@ The terminal shows each seed's result, then a progress line every 10 seconds, fo
 
 ```
 leapfrog: 4 seed(s), time limit 5m0s
-full log: out/leapfrog-20261215T190409Z.log
+full log: out/leapfrog-20261216T214731Z.log
 
 OK   https://en.wikipedia.org/wiki/Web_archiving  200 OK, 242.2 KB
-OK   https://naver.com/  200 OK, 233.8 KB
-OK   https://iltalehti.fi/  200 OK, 350.2 KB
-OK   https://ekstrabladet.dk/  200 OK, 765.7 KB
+OK   https://ilfattoquotidiano.it/  200 OK, 989.8 KB
+OK   https://iltalehti.fi/  200 OK, 342.6 KB
+OK   https://ekstrabladet.dk/  200 OK, 754.2 KB
 
-[00:21] pages 413 · resources 1,640 · queued 3,107 · WARC 86.4 MB
-[00:31] pages 569 · resources 4,938 · queued 1,677 · WARC 245.6 MB
-[00:41] pages 569 · resources 6,681 · queued 0 · WARC 465.4 MB
-[00:59] pages 569 · resources 6,709 · queued 0 · WARC 473.5 MB
+[00:13] pages 326 · resources 1,806 · queued 2,128 · WARC 77.5 MB
+[00:23] pages 634 · resources 3,862 · queued 3,471 · WARC 214.0 MB
+[00:33] pages 889 · resources 5,783 · queued 2,871 · WARC 307.1 MB
+[00:43] pages 889 · resources 8,801 · queued 0 · WARC 566.7 MB
+[01:28] pages 889 · resources 9,069 · queued 0 · WARC 591.4 MB
 
 Crawl complete.
 ```
@@ -88,7 +89,7 @@ To count what was archived:
 go run ./scripts/count --seeds examples/smoke.yaml out
 ```
 
-**Expected results:** on 4 cores of our machine the crawl finished on its own ("Crawl complete.") in about a minute and a half, with all four seeds OK and a peak of 5–6 GB RSS, and `scripts/count` reported about 590 pages, 5,000–6,700 resources and 440–520 MB of WARCs. The resource count is lower when Wikipedia rate-limits image requests (`status=429` in the full log). Live sites change, so expect numbers near these rather than exact matches. `js-errors.log` normally has about 150 lines: errors that page scripts raised in Leapfrog's engine, for example when a script ran out of time or a consent banner's code was skipped. They don't stop the crawl.
+**Expected results:** on 4 cores of our machine the crawl finished on its own ("Crawl complete.") in about a minute and a half, with all four seeds OK and a peak of about 6.5 GB RSS, and `scripts/count` reported about 900 pages, 8,500 resources and 620 MB of WARCs. The resource count is lower when Wikipedia rate-limits image requests (`status=429` in the full log). Live sites change, so expect numbers near these rather than exact matches. `js-errors.log` normally has about 200 lines: errors that page scripts raised in Leapfrog's engine, for example when a script ran out of time or a consent banner's code was skipped. They don't stop the crawl.
 
 ### 4. Browse the archive
 
@@ -191,7 +192,7 @@ GOMEMLIMIT=40GiB ./leapfrog --seeds examples/smoke.yaml --out-dir out-textual \
 go run ./scripts/count --seeds examples/smoke.yaml out-textual
 ```
 
-**Expected results:** ours archived about as many pages as the unfiltered crawl (558) but only 383 resources, in 46 MB of WARCs: 83 KB per page, against 750–890 KB per page unfiltered. `scripts/replay.sh out-textual` shows the pages' text without most of their images and styling.
+**Expected results:** ours archived about as many pages as the unfiltered crawl (870) but only 410 resources, in 64 MB of WARCs: 74 KB per page, against about 690 KB per page unfiltered. `scripts/replay.sh out-textual` shows the pages' text without most of their images and styling.
 
 ### The paper's configuration
 
