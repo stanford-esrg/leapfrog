@@ -3,12 +3,12 @@
 # (one for the video and social-media sites).
 # The paper ran it on a 40-core, 128 GB machine (Ubuntu 22.04). To run it:
 #
-#   GOMEMLIMIT=40GiB ./leapfrog --seeds examples/paper.yaml --out-dir out-paper \
+#   GOMEMLIMIT=33GiB ./leapfrog --seeds examples/paper.yaml --out-dir out-paper \
 #       --workers 5000 --disable-media-download --disable-adblock
 #
 # GOMEMLIMIT is Go's soft heap limit; lower it on a smaller machine.
 #
-# `category` is informational; leapfrog ignores it.
+# `category` is informational; Leapfrog ignores it.
 id: leapfrog-paper
 time_limit: 900
 user_agent: "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36"

@@ -1,5 +1,7 @@
 # Leapfrog
 
+[![tests](https://github.com/stanford-esrg/leapfrog/actions/workflows/test.yml/badge.svg)](https://github.com/stanford-esrg/leapfrog/actions/workflows/test.yml)
+
 Leapfrog is a browserless web archiver. It captures dynamic pages, including the resources their JavaScript loads, without running a browser for each page. It is the system described in the NSDI '27 paper *Leapfrog: Rethinking Web Archiving for Scale* (see [Citation](#citation)).
 
 It treats archiving as a resource-discovery problem:
@@ -107,7 +109,7 @@ The archived pages should look like the live ones.
 
 This repository contains the archiver described in Section 4 of the paper, along with the crawl configuration from Section 5:
 
-- **Every component Section 4 describes is here** and runs in every crawl:
+- **Every component Section 4 describes is here:**
 
   | Section 4 component | Where |
   |---|---|

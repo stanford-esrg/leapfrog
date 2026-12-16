@@ -1,0 +1,29 @@
+# Builds Leapfrog and runs its tests on every push and pull request.
+name: tests
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+      - name: Check formatting
+        # third_party/ keeps its upstream formatting.
+        run: |
+          unformatted=$(gofmt -l main modules scripts)
+          if [ -n "$unformatted" ]; then echo "$unformatted"; exit 1; fi
+      - name: Vet
+        run: go vet ./...
+      - name: Build
+        run: go build -o leapfrog ./main
+      - name: Test
+        run: go test ./...

@@ -3,6 +3,7 @@ message: "If you use Leapfrog, please cite the paper below."
 title: "Leapfrog"
 type: software
 license: Apache-2.0
+repository-code: "https://github.com/stanford-esrg/leapfrog"
 authors:
   - family-names: Habib
     given-names: Rumaisa

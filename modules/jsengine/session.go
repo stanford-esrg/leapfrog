@@ -934,11 +934,17 @@ func (s *PageJSSession) executeScript(script Script, timeoutMs int) (err error) 
 
 	start := len(s.recorder.urls)
 	timedOut := false
+	// notRun marks a module goja cannot run. It is left out of the necessity
+	// record, so post-parse filtering keeps it as a script that never ran
+	// instead of dropping it as one that ran and did nothing.
+	notRun := false
 	defer func() {
 		if recovered := recover(); recovered != nil {
 			err = fmt.Errorf("script %s panic: %v", label, recovered)
 		}
-		s.recorder.signals.markResult(script.ScriptURL, err != nil, timedOut)
+		if !notRun {
+			s.recorder.signals.markResult(script.ScriptURL, err != nil, timedOut)
+		}
 		for index := start; index < len(s.recorder.urls); index++ {
 			if s.recorder.urls[index].FromScript == "" {
 				s.recorder.urls[index].FromScript = label
@@ -970,6 +976,7 @@ func (s *PageJSSession) executeScript(script Script, timeoutMs int) (err error) 
 		// text is still scanned below, and the crawler follows its imports
 		// (ExtractJSModuleCandidates).
 		runErr = nil
+		notRun = true
 	} else if runErr == nil {
 		budget := s.startScriptBudget(time.Duration(timeoutMs) * time.Millisecond)
 		func() {

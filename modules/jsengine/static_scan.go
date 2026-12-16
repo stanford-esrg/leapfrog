@@ -71,11 +71,9 @@ func scanSource(source string) scriptScan {
 }
 
 // onScriptHost resolves a root-relative path found in a cross-origin script
-// against the script's own host, when the path starts with the same directory
-// as the script's. A loader that names its sibling files that way builds their
-// URLs from its own location: Transcend's consent manager, served from
-// transcend-cdn.com/cm/<id>/airgap.js, names "/cm/<id>/ui.js", which the
-// recorder would resolve against the page. It returns "" otherwise.
+// against the script's host, when the path starts in the script's own
+// directory, as consent-manager loaders name their sibling files. It returns
+// "" otherwise.
 func onScriptHost(scriptURL, pageURL, raw string) string {
 	if scriptURL == "" || !strings.HasPrefix(raw, "/") || strings.HasPrefix(raw, "//") {
 		return ""
@@ -179,8 +177,7 @@ var (
 )
 
 const (
-	// maxFilenameFnBytes bounds a filename function's text; an inlined
-	// if-chain for 800 chunks is about 50 KB.
+	// maxFilenameFnBytes bounds a filename function's text.
 	maxFilenameFnBytes = 512 << 10
 	// maxChunkIDs bounds the ids tried per function.
 	maxChunkIDs = 5000
@@ -245,10 +242,9 @@ func findWebpackChunks(source string) webpackChunks {
 }
 
 // webpackPublicPath returns the literal the runtime assigns to owner.p, or
-// auto when it computes one instead. A literal that is neither empty nor ends
-// in "/" cannot be the path chunks load from, as webpack concatenates (it
-// would give https://static.example.netchunks/...); the runtime replaces it
-// before loading any, so it counts as auto too.
+// auto when it computes one. A non-empty literal that doesn't end in "/" also
+// counts as auto: chunk names are appended to it directly, so the runtime
+// must replace it before loading any.
 func webpackPublicPath(source, owner string) (string, bool) {
 	re := regexp.MustCompile(regexp.QuoteMeta(owner) + `\.p\s*=\s*(?:"([^"\\\n]*)"|'([^'\\\n]*)')`)
 	if m := re.FindStringSubmatch(source); m != nil {

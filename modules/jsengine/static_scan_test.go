@@ -203,6 +203,13 @@ func TestModuleScriptIsScannedNotReportedAsAnError(t *testing.T) {
 	if !discovered(result, "https://static.example.net/img/logo.png") {
 		t.Fatalf("module text not scanned: %v", result.URLs)
 	}
+	// Recorded as executed, the module would be dropped by post-parse
+	// filtering as a script that did nothing.
+	for _, n := range result.Necessity {
+		if n.ScriptURL == "https://static.example.net/sdk.js" && n.Executed {
+			t.Fatalf("a module goja cannot run was recorded as executed: %+v", n)
+		}
+	}
 	for src, want := range map[string]bool{
 		`export{Rv as A,Ag as B}`:           true,
 		`import x from "./a.js"`:            true,
