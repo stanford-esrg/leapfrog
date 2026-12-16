@@ -1,0 +1,417 @@
+# The crawl job from the paper's evaluation (Section 5): 100 CrUX sites
+# (News, Shopping, Forums, Video, Social Media), 15 minutes, two link hops
+# (one for the video and social-media sites).
+# The paper ran it on a 40-core, 128 GB machine (Ubuntu 22.04). To run it:
+#
+#   GOMEMLIMIT=40GiB ./leapfrog --seeds examples/paper.yaml --out-dir out-paper \
+#       --workers 5000 --disable-media-download --disable-adblock
+#
+# GOMEMLIMIT is Go's soft heap limit; lower it on a smaller machine.
+#
+# `category` is informational; leapfrog ignores it.
+id: leapfrog-paper
+time_limit: 900
+user_agent: "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36"
+scope:
+  max_hops: 2
+seeds:
+- url: https://steamcommunity.com
+  scope:
+    max_hops: 2
+  category: Forums
+- url: https://old.reddit.com
+  scope:
+    max_hops: 2
+  category: Forums
+- url: https://quora.com
+  scope:
+    max_hops: 2
+  category: Forums
+- url: https://detail.chiebukuro.yahoo.co.jp
+  scope:
+    max_hops: 2
+  category: Forums
+- url: https://girlschannel.net
+  scope:
+    max_hops: 2
+  category: Forums
+- url: https://bakusai.com
+  scope:
+    max_hops: 2
+  category: Forums
+- url: https://theqoo.net
+  scope:
+    max_hops: 2
+  category: Forums
+- url: https://dogdrip.net
+  scope:
+    max_hops: 2
+  category: Forums
+- url: https://letterboxd.com
+  scope:
+    max_hops: 1
+  category: Social Media
+- url: https://pinterest.com
+  scope:
+    max_hops: 1
+  category: Social Media
+- url: https://tiktok.com
+  scope:
+    max_hops: 1
+  category: Social Media
+- url: https://x.com
+  scope:
+    max_hops: 1
+  category: Social Media
+- url: https://patreon.com
+  scope:
+    max_hops: 1
+  category: Social Media
+- url: https://olx.com.br
+  scope:
+    max_hops: 2
+  category: Shopping/Ecommerce
+- url: https://m.indiamart.com
+  scope:
+    max_hops: 2
+  category: Shopping/Ecommerce
+- url: https://finn.no
+  scope:
+    max_hops: 2
+  category: Shopping/Ecommerce
+- url: https://sahibinden.com
+  scope:
+    max_hops: 2
+  category: Shopping/Ecommerce
+- url: https://divar.ir
+  scope:
+    max_hops: 2
+  category: Shopping/Ecommerce
+- url: https://lowes.com
+  scope:
+    max_hops: 2
+  category: Shopping/Ecommerce
+- url: https://action.com
+  scope:
+    max_hops: 2
+  category: Shopping/Ecommerce
+- url: https://mercadolibre.com.mx
+  scope:
+    max_hops: 2
+  category: Shopping/Ecommerce
+- url: https://amazon.eg
+  scope:
+    max_hops: 2
+  category: Shopping/Ecommerce
+- url: https://mercadolivre.com.br
+  scope:
+    max_hops: 2
+  category: Shopping/Ecommerce
+- url: https://digikala.com
+  scope:
+    max_hops: 2
+  category: Shopping/Ecommerce
+- url: https://ecnavi.jp
+  scope:
+    max_hops: 2
+  category: Shopping/Ecommerce
+- url: https://target.com
+  scope:
+    max_hops: 2
+  category: Shopping/Ecommerce
+- url: https://amazon.ca
+  scope:
+    max_hops: 2
+  category: Shopping/Ecommerce
+- url: https://otto.de
+  scope:
+    max_hops: 2
+  category: Shopping/Ecommerce
+- url: https://vinted.fr
+  scope:
+    max_hops: 2
+  category: Shopping/Ecommerce
+- url: https://amazon.com.mx
+  scope:
+    max_hops: 2
+  category: Shopping/Ecommerce
+- url: https://mobiledokan.com
+  scope:
+    max_hops: 2
+  category: Shopping/Ecommerce
+- url: https://walmart.com
+  scope:
+    max_hops: 2
+  category: Shopping/Ecommerce
+- url: https://6opo.com
+  scope:
+    max_hops: 2
+  category: Shopping/Ecommerce
+- url: https://nike.com
+  scope:
+    max_hops: 2
+  category: Shopping/Ecommerce
+- url: https://store.steampowered.com
+  scope:
+    max_hops: 2
+  category: Shopping/Ecommerce
+- url: https://ebay.it
+  scope:
+    max_hops: 2
+  category: Shopping/Ecommerce
+- url: https://publi24.ro
+  scope:
+    max_hops: 2
+  category: Shopping/Ecommerce
+- url: https://ebay.co.uk
+  scope:
+    max_hops: 2
+  category: Shopping/Ecommerce
+- url: https://iltalehti.fi
+  scope:
+    max_hops: 2
+  category: News
+- url: https://conectate.com.do
+  scope:
+    max_hops: 2
+  category: News
+- url: https://n-tv.de
+  scope:
+    max_hops: 2
+  category: News
+- url: https://blic.rs
+  scope:
+    max_hops: 2
+  category: News
+- url: https://vnexpress.net
+  scope:
+    max_hops: 2
+  category: News
+- url: https://lemonde.fr
+  scope:
+    max_hops: 2
+  category: News
+- url: https://bfmtv.com
+  scope:
+    max_hops: 2
+  category: News
+- url: https://vg.no
+  scope:
+    max_hops: 2
+  category: News
+- url: https://meteofor.com.ua
+  scope:
+    max_hops: 2
+  category: News
+- url: https://novinky.cz
+  scope:
+    max_hops: 2
+  category: News
+- url: https://news.google.com
+  scope:
+    max_hops: 2
+  category: News
+- url: https://corriere.it
+  scope:
+    max_hops: 2
+  category: News
+- url: https://nlab.itmedia.co.jp
+  scope:
+    max_hops: 2
+  category: News
+- url: https://elconfidencial.com
+  scope:
+    max_hops: 2
+  category: News
+- url: https://bbc.co.uk
+  scope:
+    max_hops: 2
+  category: News
+- url: https://actu.fr
+  scope:
+    max_hops: 2
+  category: News
+- url: https://wetter.com
+  scope:
+    max_hops: 2
+  category: News
+- url: https://okdiario.com
+  scope:
+    max_hops: 2
+  category: News
+- url: https://onet.pl
+  scope:
+    max_hops: 2
+  category: News
+- url: https://hochi.news
+  scope:
+    max_hops: 2
+  category: News
+- url: https://tenki.jp
+  scope:
+    max_hops: 2
+  category: News
+- url: https://merkur.de
+  scope:
+    max_hops: 2
+  category: News
+- url: https://gazzetta.it
+  scope:
+    max_hops: 2
+  category: News
+- url: https://boursorama.com
+  scope:
+    max_hops: 2
+  category: News
+- url: https://meteociel.fr
+  scope:
+    max_hops: 2
+  category: News
+- url: https://naver.com
+  scope:
+    max_hops: 2
+  category: News
+- url: https://lanacion.com.ar
+  scope:
+    max_hops: 2
+  category: News
+- url: https://focus.de
+  scope:
+    max_hops: 2
+  category: News
+- url: https://news.yahoo.co.jp
+  scope:
+    max_hops: 2
+  category: News
+- url: https://wp.pl
+  scope:
+    max_hops: 2
+  category: News
+- url: https://idnes.cz
+  scope:
+    max_hops: 2
+  category: News
+- url: https://aajtak.in
+  scope:
+    max_hops: 2
+  category: News
+- url: https://ilfattoquotidiano.it
+  scope:
+    max_hops: 2
+  category: News
+- url: https://jutarnji.hr
+  scope:
+    max_hops: 2
+  category: News
+- url: https://sportowefakty.wp.pl
+  scope:
+    max_hops: 2
+  category: News
+- url: https://elmundo.es
+  scope:
+    max_hops: 2
+  category: News
+- url: https://ekstrabladet.dk
+  scope:
+    max_hops: 2
+  category: News
+- url: https://transit.yahoo.co.jp
+  scope:
+    max_hops: 2
+  category: News
+- url: https://yahoo.co.jp
+  scope:
+    max_hops: 2
+  category: News
+- url: https://bt.dk
+  scope:
+    max_hops: 2
+  category: News
+- url: https://g1.globo.com
+  scope:
+    max_hops: 2
+  category: News
+- url: https://eenadu.net
+  scope:
+    max_hops: 2
+  category: News
+- url: https://mundodeportivo.com
+  scope:
+    max_hops: 2
+  category: News
+- url: https://haberler.com
+  scope:
+    max_hops: 2
+  category: News
+- url: https://livescore.cz
+  scope:
+    max_hops: 2
+  category: News
+- url: https://hln.be
+  scope:
+    max_hops: 2
+  category: News
+- url: https://mlb.com
+  scope:
+    max_hops: 2
+  category: News
+- url: https://gismeteo.ru
+  scope:
+    max_hops: 2
+  category: News
+- url: https://timesofindia.indiatimes.com
+  scope:
+    max_hops: 2
+  category: News
+- url: https://nikkei.com
+  scope:
+    max_hops: 2
+  category: News
+- url: https://ladepeche.fr
+  scope:
+    max_hops: 2
+  category: News
+- url: https://vietnam.vn
+  scope:
+    max_hops: 2
+  category: News
+- url: https://weathernews.jp
+  scope:
+    max_hops: 2
+  category: News
+- url: https://skysports.com
+  scope:
+    max_hops: 2
+  category: News
+- url: https://tw.yahoo.com
+  scope:
+    max_hops: 2
+  category: News
+- url: https://people.com
+  scope:
+    max_hops: 1
+  category: Video Streaming
+- url: https://disneyplus.com
+  scope:
+    max_hops: 1
+  category: Video Streaming
+- url: https://aftonbladet.se
+  scope:
+    max_hops: 1
+  category: Video Streaming
+- url: https://youtube.com
+  scope:
+    max_hops: 1
+  category: Video Streaming
+- url: https://twitch.tv
+  scope:
+    max_hops: 1
+  category: Video Streaming
+- url: https://netflix.com
+  scope:
+    max_hops: 1
+  category: Video Streaming
+- url: https://bilibili.com
+  scope:
+    max_hops: 1
+  category: Video Streaming

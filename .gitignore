@@ -1,0 +1,7 @@
+# Build output
+/leapfrog
+# Crawl output (the README's examples write to out/, out-textual/, out-paper/)
+/out*/
+# pywb, installed per the README
+/.pywb-venv/
+.claude/

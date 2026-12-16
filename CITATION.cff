@@ -1,0 +1,28 @@
+cff-version: 1.2.0
+message: "If you use Leapfrog, please cite the paper below."
+title: "Leapfrog"
+type: software
+license: Apache-2.0
+authors:
+  - family-names: Habib
+    given-names: Rumaisa
+  - family-names: Balachandran
+    given-names: Balaji
+  - family-names: Demir
+    given-names: Nurullah
+  - family-names: Durumeric
+    given-names: Zakir
+preferred-citation:
+  type: conference-paper
+  title: "Leapfrog: Rethinking Web Archiving for Scale"
+  authors:
+    - family-names: Habib
+      given-names: Rumaisa
+    - family-names: Balachandran
+      given-names: Balaji
+    - family-names: Demir
+      given-names: Nurullah
+    - family-names: Durumeric
+      given-names: Zakir
+  collection-title: "Proceedings of the USENIX Symposium on Networked Systems Design and Implementation (NSDI)"
+  year: 2027

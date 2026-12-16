@@ -1,0 +1,29 @@
+Leapfrog
+Copyright 2026 Rumaisa Habib, Balaji Balachandran, Nurullah Demir, Zakir Durumeric
+
+Leapfrog is licensed under the Apache License, Version 2.0 (see LICENSE),
+except for the third-party components below, which keep their own licenses.
+
+third_party/goja
+  A modified copy of github.com/dop251/goja (JavaScript engine).
+  MIT License; see third_party/goja/LICENSE. Changes are listed in
+  third_party/goja/README-LEAPFROG.md.
+
+third_party/gowarc
+  A modified copy of github.com/internetarchive/gowarc v0.8.100 (WARC
+  writing HTTP client). CC0 1.0 Universal; see third_party/gowarc/LICENSE.
+  Changes are listed in third_party/gowarc/README-LEAPFROG.md.
+
+modules/assets/trackerdb.json
+  A domain-to-category table derived from Ghostery's Tracker Database
+  (https://github.com/ghostery/trackerdb), release 202608011451, via
+  https://github.com/whotracksme/whotracks.me.
+  Copyright 2017 Ghostery GmbH. Licensed under CC BY-NC-SA 4.0
+  (https://creativecommons.org/licenses/by-nc-sa/4.0/): non-commercial use
+  only; adaptations must be shared under the same license. This file is
+  compiled into the leapfrog binary, which Leapfrog uses to skip ad and
+  tracker URLs. For commercial use, contact Ghostery.
+
+modules/jsengine/assets/chrome_globals.json, chrome_names.json
+  Lists of global and interface property names generated from Chrome by
+  modules/jsengine/internal/genchromenames.
