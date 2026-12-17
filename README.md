@@ -23,7 +23,7 @@ These steps build Leapfrog, run its tests and archive four websites, which check
 ### 1. Requirements
 
 - Linux or macOS. Tested on Ubuntu 22.04.
-- **Go 1.25 or newer** ([install](https://go.dev/doc/install)). With an older Go (1.21+), `go build` downloads the required toolchain automatically. The first build needs network access to fetch Go modules.
+- **Go 1.25.4 or newer** ([install](https://go.dev/doc/install)). With an older Go (1.21+), `go build` downloads the required toolchain automatically. The first build needs network access to fetch Go modules.
 - **Optional:** Chromium for Playwright, for sites that serve bot challenges. Without it the crawl still runs: Leapfrog warns once and archives challenged pages as the challenge page (as `--disable-browser-fallback` does). Install it from this directory:
   ```sh
   go run github.com/mxschmitt/playwright-go/cmd/playwright install --with-deps chromium
