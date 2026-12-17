@@ -49,11 +49,11 @@ Both packages with tests should print `ok`.
 `examples/smoke.yaml` crawls four sites, following one link hop from each homepage, and stops after five minutes at most. It uses the same flags as the paper's evaluation:
 
 ```sh
-GOMEMLIMIT=40GiB ./leapfrog --seeds examples/smoke.yaml --out-dir out \
+./leapfrog --seeds examples/smoke.yaml --out-dir out \
     --disable-media-download --disable-adblock
 ```
 
-On a machine with less memory, lower `GOMEMLIMIT` and `--js-slots` (see [Memory](#memory)).
+On a machine with little memory, set `GOMEMLIMIT` or lower `--js-slots` (see [Memory](#memory)).
 
 The terminal shows each seed's result, then a progress line every 10 seconds, for example:
 
@@ -188,7 +188,7 @@ Archival goals (Section 4.5) make Leapfrog skip what an archive doesn't need. A 
 
 ```sh
 mkdir -p out-textual
-GOMEMLIMIT=40GiB ./leapfrog --seeds examples/smoke.yaml --out-dir out-textual \
+./leapfrog --seeds examples/smoke.yaml --out-dir out-textual \
     --disable-media-download --disable-adblock \
     --goals textual --enable-prefetch-filtering --enable-postparse-filtering > out-textual/leapfrog.log
 go run ./scripts/count --seeds examples/smoke.yaml out-textual

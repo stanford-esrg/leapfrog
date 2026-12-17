@@ -1,10 +1,8 @@
 # A short test crawl: four sites, one link hop from each homepage. It usually
 # finishes on its own in a minute or two; time_limit caps it at five.
 #
-#   GOMEMLIMIT=40GiB ./leapfrog --seeds examples/smoke.yaml --out-dir out \
+#   ./leapfrog --seeds examples/smoke.yaml --out-dir out \
 #       --disable-media-download --disable-adblock
-#
-# GOMEMLIMIT is Go's soft heap limit; lower it on a smaller machine.
 #
 # The flags and user agent match the paper's evaluation. Without
 # user_agent, Leapfrog identifies itself as Leapfrog/1.0, which many sites
